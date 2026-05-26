@@ -1,0 +1,477 @@
+<!DOCTYPE html>
+<html lang="ku" dir="rtl">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>دامگرە</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Rudra&family=Vazirmatn:wght@400;700&display=swap" rel="stylesheet">
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+:root{
+    --bg:#07070c;
+    --bg2:#120814;
+    --pink:#ff4fa3;
+    --pink2:#ff7ac3;
+    --red:#ff3d6e;
+    --glass:rgba(255,255,255,.08);
+    --border:rgba(255,255,255,.12);
+    --white:#ffffff;
+}
+
+body{
+    min-height:100vh;
+    overflow:hidden;
+    background:
+    radial-gradient(circle at top left,#25112b 0%,transparent 30%),
+    radial-gradient(circle at bottom right,#2b0e18 0%,transparent 30%),
+    linear-gradient(135deg,var(--bg),var(--bg2));
+    font-family: 'Vazirmatn', "Segoe UI", Tahoma, sans-serif;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    position:relative;
+    color:white;
+}
+
+/* Animated Glow Background */
+body::before{
+    content:"";
+    position:absolute;
+    inset:-20%;
+    background:
+    radial-gradient(circle,#ff4fa320 0%,transparent 25%),
+    radial-gradient(circle,#ff005520 0%,transparent 25%);
+    filter:blur(120px);
+    animation:bgMove 18s linear infinite alternate;
+    z-index:0;
+}
+
+@keyframes bgMove{
+    0%{
+        transform:translate(-5%,-5%) rotate(0deg);
+    }
+    100%{
+        transform:translate(5%,5%) rotate(10deg);
+    }
+}
+
+/* Floating Hearts */
+.floating{
+    position:absolute;
+    inset:0;
+    overflow:hidden;
+    z-index:1;
+    pointer-events:none;
+}
+
+.floating span{
+    position:absolute;
+    display:block;
+    color:#ff5c9d55;
+    animation:float linear infinite;
+    user-select:none;
+}
+
+@keyframes float{
+    from{
+        transform:translateY(110vh) scale(.5);
+        opacity:0;
+    }
+    10%{
+        opacity:1;
+    }
+    to{
+        transform:translateY(-20vh) scale(1.4);
+        opacity:0;
+    }
+}
+
+/* Main Container */
+.container{
+    position:relative;
+    z-index:5;
+    text-align:center;
+}
+
+/* Glass Card */
+.glass{
+    padding:60px 40px;
+    border-radius:32px;
+    background:var(--glass);
+    border:1px solid var(--border);
+    backdrop-filter:blur(22px);
+    -webkit-backdrop-filter:blur(22px);
+    box-shadow:
+    0 0 40px rgba(255,79,163,.15),
+    inset 0 0 30px rgba(255,255,255,.03);
+    animation:fadeUp 1.2s ease;
+}
+
+@keyframes fadeUp{
+    from{
+        opacity:0;
+        transform:translateY(30px);
+    }
+    to{
+        opacity:1;
+        transform:translateY(0);
+    }
+}
+
+.title{
+    font-size:15px;
+    letter-spacing:4px;
+    color:#ffffff99;
+    margin-bottom:20px;
+    text-transform:uppercase;
+}
+
+/* Main Button */
+.love-btn{
+    position:relative;
+    border:none;
+    outline:none;
+    cursor:pointer;
+    overflow:hidden;
+    padding:22px 60px;
+    font-size:32px;
+    border-radius:999px;
+    color:white;
+    background: linear-gradient(135deg,#ff4fa3,#ff3569);
+    box-shadow:
+    0 0 25px rgba(255,79,163,.5),
+    0 0 70px rgba(255,79,163,.25);
+    transition:.4s ease;
+    font-weight:700;
+}
+
+.love-btn:hover{
+    transform:translateY(-4px) scale(1.03);
+    box-shadow:
+    0 0 35px rgba(255,79,163,.8),
+    0 0 90px rgba(255,79,163,.4);
+}
+
+.love-btn:active{
+    transform:scale(.97);
+}
+
+/* Ripple Positioning Fix */
+.ripple{
+    position:absolute;
+    border-radius:50%;
+    transform:scale(0);
+    background:rgba(255,255,255,.45);
+    animation:ripple .6s linear;
+    pointer-events:none;
+}
+
+@keyframes ripple{
+    to{
+        transform:scale(5);
+        opacity:0;
+    }
+}
+
+/* Overlay */
+.overlay{
+    position:fixed;
+    inset:0;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    background:rgba(0,0,0,.45);
+    backdrop-filter:blur(14px);
+    -webkit-backdrop-filter:blur(14px);
+    opacity:0;
+    pointer-events:none;
+    transition:.5s ease;
+    z-index:20;
+}
+
+.overlay.active{
+    opacity:1;
+    pointer-events:auto;
+}
+
+/* Popup */
+.popup{
+    width:min(92%,420px);
+    border-radius:36px;
+    background:rgba(255,255,255,.08);
+    border:1px solid rgba(255,255,255,.12);
+    backdrop-filter:blur(24px);
+    -webkit-backdrop-filter:blur(24px);
+    padding:50px 25px;
+    position:relative;
+    overflow:hidden;
+    transform:scale(.7);
+    opacity:0;
+    transition:.6s cubic-bezier(.17,.89,.32,1.3);
+    box-shadow: 0 0 40px rgba(255,79,163,.25);
+}
+
+.overlay.active .popup{
+    opacity:1;
+    transform:scale(1);
+}
+
+/* Heart */
+.heart-wrap{
+    position:relative;
+    width:220px;
+    height:220px;
+    margin:auto;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+}
+
+.pulse-ring{
+    position:absolute;
+    inset:0;
+    border-radius:50%;
+    border:2px solid rgba(255,105,180,.3);
+    animation:pulse 2.2s infinite;
+}
+
+.pulse-ring:nth-child(2){
+    animation-delay:1s;
+}
+
+@keyframes pulse{
+    0%{
+        transform:scale(.8);
+        opacity:.8;
+    }
+    100%{
+        transform:scale(1.5);
+        opacity:0;
+    }
+}
+
+.heart{
+    position:relative;
+    width:170px;
+    height:170px;
+    background:linear-gradient(145deg,#ff4f8f,#ff2f5d);
+    transform:rotate(-45deg);
+    animation:heartBeat 1.6s infinite;
+    box-shadow:
+    0 0 35px rgba(255,79,163,.7),
+    0 0 90px rgba(255,79,163,.35);
+}
+
+.heart::before,
+.heart::after{
+    content:"";
+    position:absolute;
+    width:170px;
+    height:170px;
+    background:inherit;
+    border-radius:50%;
+}
+
+.heart::before{
+    top:-85px;
+    left:0;
+}
+
+.heart::after{
+    left:85px;
+    top:0;
+}
+
+@keyframes heartBeat{
+    0%,100%{
+        transform:rotate(-45deg) scale(1);
+    }
+    15%{
+        transform:rotate(-45deg) scale(1.08);
+    }
+    30%{
+        transform:rotate(-45deg) scale(.98);
+    }
+    45%{
+        transform:rotate(-45deg) scale(1.12);
+    }
+}
+
+.heart-text{
+    position:absolute;
+    z-index:5;
+    width:100%;
+    text-align:center;
+    font-weight:700;
+    line-height:1.8;
+    font-size:20px;
+    color:white;
+    text-shadow:0 0 14px rgba(255,255,255,.5);
+    transform:translateY(5px);
+}
+
+.sub{
+    margin-top:28px;
+    font-size:14px;
+    letter-spacing:3px;
+    color:#ffffffaa;
+}
+
+.close{
+    margin-top:35px;
+    border:none;
+    background:rgba(255,255,255,.08);
+    color:white;
+    padding:14px 28px;
+    border-radius:999px;
+    cursor:pointer;
+    transition:.35s;
+    font-size:15px;
+    border:1px solid rgba(255,255,255,.1);
+}
+
+.close:hover{
+    background:rgba(255,255,255,.14);
+    transform:translateY(-2px);
+}
+
+/* Mobile */
+@media(max-width:600px){
+    .glass{
+        width:92%;
+        padding:50px 20px;
+    }
+
+    .love-btn{
+        width:100%;
+        font-size:28px;
+        padding:20px;
+    }
+
+    .heart-wrap{
+        width:190px;
+        height:190px;
+    }
+
+    .heart,
+    .heart::before,
+    .heart::after{
+        width:140px;
+        height:140px;
+    }
+
+    .heart::before{
+        top:-70px;
+    }
+
+    .heart::after{
+        left:70px;
+    }
+
+    .heart-text{
+        font-size:17px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="floating" id="floating"></div>
+
+<div class="container">
+    <div class="glass">
+        <div class="title">Made By Dizeyee</div>
+        <button class="love-btn" id="openBtn">دامگرە</button>
+    </div>
+</div>
+
+<div class="overlay" id="overlay">
+    <div class="popup">
+        <div class="heart-wrap">
+            <div class="pulse-ring"></div>
+            <div class="pulse-ring"></div>
+            <div class="heart"></div>
+            <div class="heart-text">
+                گود بۆی
+                <br>
+                | Good Boy
+            </div>
+        </div>
+        <div class="sub">جود بوی</div>
+        <button class="close" id="closeBtn">داخستن</button>
+    </div>
+</div>
+
+<script>
+const overlay = document.getElementById("overlay");
+const openBtn = document.getElementById("openBtn");
+const closeBtn = document.getElementById("closeBtn");
+
+/* Open Popup */
+openBtn.addEventListener("click", e => {
+    createRipple(e);
+    overlay.classList.add("active");
+});
+
+/* Close Popup */
+closeBtn.addEventListener("click", () => {
+    overlay.classList.remove("active");
+});
+
+overlay.addEventListener("click", e => {
+    if(e.target === overlay){
+        overlay.classList.remove("active");
+    }
+});
+
+/* Ripple Effect (Fixed for dynamic & RTL alignment) */
+function createRipple(e){
+    const btn = e.currentTarget;
+    const circle = document.createElement("span");
+    const diameter = Math.max(btn.clientWidth, btn.clientHeight);
+    const radius = diameter / 2;
+
+    const rect = btn.getBoundingClientRect();
+
+    circle.style.width = circle.style.height = `${diameter}px`;
+    
+    // Explicit calculations to maintain accuracy in RTL mode
+    circle.style.left = `${e.clientX - rect.left - radius}px`;
+    circle.style.top = `${e.clientY - rect.top - radius}px`;
+    circle.classList.add("ripple");
+
+    const existingRipple = btn.querySelector(".ripple");
+    if(existingRipple){
+        existingRipple.remove();
+    }
+
+    btn.appendChild(circle);
+}
+
+/* Floating Hearts */
+const floating = document.getElementById("floating");
+
+for(let i = 0; i < 28; i++){
+    const span = document.createElement("span");
+    span.innerHTML = "❤";
+    span.style.left = Math.random() * 100 + "vw";
+    span.style.fontSize = (10 + Math.random() * 24) + "px";
+    span.style.animationDuration = (8 + Math.random() * 12) + "s";
+    span.style.animationDelay = Math.random() * 10 + "s";
+    span.style.opacity = Math.random();
+    floating.appendChild(span);
+}
+</script>
+
+</body>
+</html>
